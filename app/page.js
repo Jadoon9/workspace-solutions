@@ -291,14 +291,34 @@ export default function Home() {
               </motion.span>
               <motion.span
                 initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
+                animate={{
+                  opacity: 1,
+                  y: 0,
+                }}
                 transition={{ delay: 0.5, duration: 0.8 }}
                 className="block gradient-text-warm text-6xl md:text-8xl lg:text-9xl drop-shadow-2xl"
                 style={{
                   textShadow: '0 0 40px rgba(217,122,58,0.5), 0 0 80px rgba(255,107,157,0.3)'
                 }}
               >
-                Workspace
+                <motion.span
+                  animate={{
+                    textShadow: [
+                      '0 0 40px rgba(217,122,58,0.5), 0 0 80px rgba(255,107,157,0.3)',
+                      '0 0 60px rgba(217,122,58,0.8), 0 0 120px rgba(255,107,157,0.5)',
+                      '0 0 40px rgba(217,122,58,0.5), 0 0 80px rgba(255,107,157,0.3)'
+                    ],
+                    scale: [1, 1.02, 1]
+                  }}
+                  transition={{
+                    duration: 3,
+                    repeat: Infinity,
+                    ease: "easeInOut"
+                  }}
+                  style={{ display: 'inline-block' }}
+                >
+                  Workspace
+                </motion.span>
               </motion.span>
             </motion.h1>
 
@@ -318,7 +338,7 @@ export default function Home() {
                 Get Started
                 <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
               </Button>
-              <Button variant="outline" size="lg" onClick={() => scrollToSection('portfolio')}>
+              <Button variant="secondary" size="lg" onClick={() => scrollToSection('portfolio')} className="bg-white text-brand-teal hover:bg-white/90">
                 View Our Work
               </Button>
             </motion.div>
@@ -329,7 +349,7 @@ export default function Home() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.8, duration: 1 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20"
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 mt-16"
         >
           <motion.div
             className="flex flex-col items-center gap-2 text-white/90 cursor-pointer group"
@@ -547,8 +567,13 @@ export default function Home() {
       </section>
 
       {/* Office Accessories Slider Section */}
-      <section className="py-24 lg:py-32 bg-white">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+      <section className="py-24 lg:py-32 relative overflow-hidden">
+        {/* Animated gradient background */}
+        <div className="absolute inset-0 bg-gradient-to-br from-white via-teal-50/20 to-orange-50/20" />
+        <div className="absolute top-1/4 left-0 w-96 h-96 bg-gradient-to-br from-teal-200/30 to-transparent rounded-full blur-3xl animate-pulse" />
+        <div className="absolute bottom-1/4 right-0 w-96 h-96 bg-gradient-to-tl from-orange-200/30 to-transparent rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1.5s' }} />
+
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -556,11 +581,16 @@ export default function Home() {
             variants={fadeInUp}
             className="text-center mb-16"
           >
-            <span className="text-brand-orange font-semibold text-sm uppercase tracking-wider mb-4 block">Premium Products</span>
-            <h2 className="text-4xl md:text-5xl font-bold text-brand-teal mb-6">
-              Office Accessories & Furniture
+            <motion.span
+              className="text-brand-orange font-semibold text-sm uppercase tracking-wider mb-4 block"
+              whileHover={{ scale: 1.05 }}
+            >
+              Premium Products
+            </motion.span>
+            <h2 className="text-4xl md:text-5xl font-bold mb-6">
+              <span className="gradient-text">Office Accessories</span> & Furniture
             </h2>
-            <p className="text-lg text-neutral-600 max-w-3xl mx-auto">
+            <p className="text-lg text-neutral-600 max-w-3xl mx-auto leading-relaxed">
               Discover our curated collection of premium office accessories and furniture designed to enhance your workspace.
             </p>
           </motion.div>
@@ -570,45 +600,54 @@ export default function Home() {
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
             variants={scaleIn}
+            className="relative"
           >
-            <Slider
-              slides={[
-                {
-                  image: "https://images.unsplash.com/photo-1593062096033-9a26b09da705?w=1600&h=900&fit=crop&q=80",
-                  title: "Modern Desk Setup",
-                  description: "Premium workspace essentials for maximum productivity"
-                },
-                {
-                  image: "https://images.unsplash.com/photo-1580480055273-228ff5388ef8?w=1600&h=900&fit=crop&q=80",
-                  title: "Ergonomic Seating",
-                  description: "Comfort-focused chairs designed for all-day support"
-                },
-                {
-                  image: "https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=1600&h=900&fit=crop&q=80",
-                  title: "Smart Storage Solutions",
-                  description: "Organize your workspace with elegant storage systems"
-                },
-                {
-                  image: "https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?w=1600&h=900&fit=crop&q=80",
-                  title: "Technology Accessories",
-                  description: "Cutting-edge tech to power your modern office"
-                },
-                {
-                  image: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600&h=900&fit=crop&q=80",
-                  title: "Collaborative Spaces",
-                  description: "Meeting room essentials for effective teamwork"
-                }
-              ]}
-              autoPlayInterval={4000}
-              className="shadow-2xl"
-            />
+            {/* Glassmorphic container for slider */}
+            <div className="glass-strong rounded-3xl p-2 shadow-2xl">
+              <Slider
+                slides={[
+                  {
+                    image: "https://images.unsplash.com/photo-1593062096033-9a26b09da705?w=1600&h=900&fit=crop&q=80",
+                    title: "Modern Desk Setup",
+                    description: "Premium workspace essentials for maximum productivity"
+                  },
+                  {
+                    image: "https://images.unsplash.com/photo-1580480055273-228ff5388ef8?w=1600&h=900&fit=crop&q=80",
+                    title: "Ergonomic Seating",
+                    description: "Comfort-focused chairs designed for all-day support"
+                  },
+                  {
+                    image: "https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=1600&h=900&fit=crop&q=80",
+                    title: "Smart Storage Solutions",
+                    description: "Organize your workspace with elegant storage systems"
+                  },
+                  {
+                    image: "https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?w=1600&h=900&fit=crop&q=80",
+                    title: "Technology Accessories",
+                    description: "Cutting-edge tech to power your modern office"
+                  },
+                  {
+                    image: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600&h=900&fit=crop&q=80",
+                    title: "Collaborative Spaces",
+                    description: "Meeting room essentials for effective teamwork"
+                  }
+                ]}
+                autoPlayInterval={4000}
+                className="shadow-2xl"
+              />
+            </div>
           </motion.div>
         </div>
       </section>
 
       {/* Industries Section */}
-      <section id="industries" className="py-24 lg:py-32 bg-white">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+      <section id="industries" className="py-24 lg:py-32 relative overflow-hidden">
+        {/* Animated gradient background */}
+        <div className="absolute inset-0 bg-gradient-to-br from-white via-orange-50/20 to-teal-50/20" />
+        <div className="absolute top-1/3 right-0 w-96 h-96 bg-gradient-to-bl from-orange-100/40 to-transparent rounded-full blur-3xl animate-pulse" style={{ animationDelay: '0.5s' }} />
+        <div className="absolute bottom-1/3 left-0 w-96 h-96 bg-gradient-to-tr from-teal-100/40 to-transparent rounded-full blur-3xl animate-pulse" />
+
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -617,8 +656,8 @@ export default function Home() {
             className="text-center mb-16"
           >
             <span className="text-brand-orange font-semibold text-sm uppercase tracking-wider mb-4 block">Industries We Serve</span>
-            <h2 className="text-4xl md:text-5xl font-bold text-brand-teal mb-6">
-              Tailored Solutions for Every Sector
+            <h2 className="text-4xl md:text-5xl font-bold mb-6">
+              <span className="gradient-text">Tailored Solutions</span> for Every Sector
             </h2>
           </motion.div>
 
@@ -640,16 +679,26 @@ export default function Home() {
               { name: "Manufacturing", count: "40+ Projects" }
             ].map((industry, index) => (
               <motion.div key={index} variants={scaleIn}>
-                <Card className="h-full hover:shadow-lg transition-all duration-300 hover:border-brand-orange group cursor-pointer">
-                  <CardHeader className="text-center">
-                    <CardTitle className="text-lg mb-2 group-hover:text-brand-orange transition-colors">
+                <GlassmorphicCard
+                  intensity="light"
+                  hover3D={true}
+                  className="h-full group relative overflow-hidden cursor-pointer"
+                >
+                  {/* Gradient border on hover */}
+                  <div className="absolute inset-0 bg-gradient-to-br from-brand-orange/20 via-transparent to-brand-teal/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+
+                  <div className="p-6 text-center relative z-10">
+                    <h3 className="text-lg font-bold mb-2 group-hover:gradient-text transition-all duration-300">
                       {industry.name}
-                    </CardTitle>
-                    <CardDescription className="text-brand-teal font-semibold">
+                    </h3>
+                    <p className="text-brand-teal font-semibold group-hover:text-brand-orange transition-colors duration-300">
                       {industry.count}
-                    </CardDescription>
-                  </CardHeader>
-                </Card>
+                    </p>
+                  </div>
+
+                  {/* Corner glow */}
+                  <div className="absolute bottom-0 left-0 w-16 h-16 bg-gradient-to-tr from-brand-teal/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                </GlassmorphicCard>
               </motion.div>
             ))}
           </motion.div>
