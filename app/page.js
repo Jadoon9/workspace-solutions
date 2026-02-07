@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Slider } from '@/components/ui/slider';
 import { ConsultationForm } from '@/components/ui/consultation-form';
+import { GlassmorphicCard } from '@/components/ui/glassmorphic-card';
 import {
   Building2,
   Briefcase,
@@ -193,14 +194,69 @@ export default function Home() {
             src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1920&h=1080&fit=crop&q=90"
             alt="Modern Office Workspace"
             fill
-            className="object-cover"
+            className="object-cover scale-105"
             priority
           />
-          {/* Dark overlay for text readability */}
-          <div className="absolute inset-0 bg-gradient-to-br from-brand-teal/90 via-brand-teal/80 to-brand-green/85" />
-          {/* Additional gradient overlays for depth */}
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(255,255,255,0.1),transparent_50%)]" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_50%,rgba(217,122,58,0.15),transparent_50%)]" />
+          {/* Enhanced gradient overlays */}
+          <div className="absolute inset-0 bg-gradient-to-br from-brand-teal/95 via-brand-teal/85 to-brand-green/90" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_30%,rgba(0,212,255,0.2),transparent_40%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_70%,rgba(217,122,58,0.2),transparent_40%)]" />
+
+          {/* Animated gradient mesh overlay */}
+          <div className="absolute inset-0 opacity-30">
+            <div className="absolute top-0 left-0 w-96 h-96 bg-gradient-to-br from-cyan-400 to-transparent rounded-full blur-3xl animate-pulse" />
+            <div className="absolute bottom-0 right-0 w-96 h-96 bg-gradient-to-tl from-orange-400 to-transparent rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }} />
+          </div>
+
+          {/* Floating geometric shapes */}
+          <motion.div
+            className="absolute top-20 left-10 w-20 h-20 border-2 border-white/20 rounded-lg"
+            animate={{
+              y: [0, -20, 0],
+              rotate: [0, 180, 360],
+            }}
+            transition={{
+              duration: 8,
+              repeat: Infinity,
+              ease: "easeInOut"
+            }}
+          />
+          <motion.div
+            className="absolute top-40 right-20 w-16 h-16 border-2 border-brand-yellow/30 rounded-full"
+            animate={{
+              y: [0, 30, 0],
+              scale: [1, 1.2, 1],
+            }}
+            transition={{
+              duration: 6,
+              repeat: Infinity,
+              ease: "easeInOut"
+            }}
+          />
+          <motion.div
+            className="absolute bottom-32 left-1/4 w-12 h-12 bg-white/10 backdrop-blur-sm rounded-lg"
+            animate={{
+              y: [0, -25, 0],
+              rotate: [0, -180, -360],
+            }}
+            transition={{
+              duration: 10,
+              repeat: Infinity,
+              ease: "easeInOut"
+            }}
+          />
+          <motion.div
+            className="absolute top-1/3 right-1/3 w-8 h-8 border-2 border-orange-300/20"
+            animate={{
+              rotate: [0, 360],
+              scale: [1, 1.5, 1],
+            }}
+            transition={{
+              duration: 7,
+              repeat: Infinity,
+              ease: "linear"
+            }}
+          />
         </div>
 
         <div className="max-w-7xl mx-auto px-6 lg:px-8 py-24 relative z-10">
@@ -210,19 +266,40 @@ export default function Home() {
             variants={staggerContainer}
             className="text-center"
           >
-            <motion.div variants={fadeInUp} className="mb-6">
-              <span className="inline-block px-4 py-2 bg-brand-orange/10 text-brand-orange rounded-full text-sm font-semibold">
-                Elevating Your Business Environment
+            <motion.div
+              variants={fadeInUp}
+              className="mb-6"
+              whileHover={{ scale: 1.05 }}
+              transition={{ type: "spring", stiffness: 300 }}
+            >
+              <span className="inline-block px-6 py-3 glass-strong text-white rounded-full text-sm font-semibold shadow-2xl border border-white/30 backdrop-blur-xl">
+                ✨ Elevating Your Business Environment
               </span>
             </motion.div>
 
             <motion.h1
               variants={fadeInUp}
-              className="text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-8 leading-tight drop-shadow-2xl"
+              className="text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-8 leading-tight"
             >
-              Transform Your
-              <br />
-              <span className="text-brand-orange">Workspace</span>
+              <motion.span
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3, duration: 0.8 }}
+                className="block drop-shadow-2xl"
+              >
+                Transform Your
+              </motion.span>
+              <motion.span
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.5, duration: 0.8 }}
+                className="block gradient-text-warm text-6xl md:text-8xl lg:text-9xl drop-shadow-2xl"
+                style={{
+                  textShadow: '0 0 40px rgba(217,122,58,0.5), 0 0 80px rgba(255,107,157,0.3)'
+                }}
+              >
+                Workspace
+              </motion.span>
             </motion.h1>
 
             <motion.p
@@ -252,17 +329,25 @@ export default function Home() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.8, duration: 1 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2"
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20"
         >
-          <div className="flex flex-col items-center gap-2 text-neutral-400">
-            <span className="text-sm">Scroll to explore</span>
+          <motion.div
+            className="flex flex-col items-center gap-2 text-white/90 cursor-pointer group"
+            whileHover={{ scale: 1.1 }}
+          >
+            <span className="text-sm font-medium">Scroll to explore</span>
             <motion.div
+              className="w-6 h-10 border-2 border-white/50 rounded-full p-1 group-hover:border-white transition-colors"
               animate={{ y: [0, 8, 0] }}
               transition={{ repeat: Infinity, duration: 1.5 }}
             >
-              <ChevronRight className="h-5 w-5 rotate-90" />
+              <motion.div
+                className="w-1.5 h-1.5 bg-white rounded-full mx-auto"
+                animate={{ y: [0, 12, 0] }}
+                transition={{ repeat: Infinity, duration: 1.5 }}
+              />
             </motion.div>
-          </div>
+          </motion.div>
         </motion.div>
       </section>
 
@@ -296,53 +381,66 @@ export default function Home() {
             </motion.div>
 
             <motion.div variants={scaleIn} className="grid grid-cols-2 gap-6">
-              <Card className="hover:shadow-lg transition-shadow duration-300">
-                <CardHeader>
-                  <div className="w-12 h-12 bg-brand-teal/10 rounded-lg flex items-center justify-center mb-4">
-                    <Award className="h-6 w-6 text-brand-teal" />
-                  </div>
-                  <CardTitle className="text-3xl">500+</CardTitle>
-                  <CardDescription>Projects Completed</CardDescription>
-                </CardHeader>
-              </Card>
+              <GlassmorphicCard
+                intensity="light"
+                hover3D={true}
+                className="p-6 glow-hover"
+              >
+                <div className="w-12 h-12 bg-gradient-to-br from-brand-teal to-brand-green rounded-lg flex items-center justify-center mb-4">
+                  <Award className="h-6 w-6 text-white" />
+                </div>
+                <div className="text-4xl font-bold gradient-text mb-2">500+</div>
+                <div className="text-neutral-600 font-medium">Projects Completed</div>
+              </GlassmorphicCard>
 
-              <Card className="hover:shadow-lg transition-shadow duration-300 mt-8">
-                <CardHeader>
-                  <div className="w-12 h-12 bg-brand-orange/10 rounded-lg flex items-center justify-center mb-4">
-                    <Users className="h-6 w-6 text-brand-orange" />
-                  </div>
-                  <CardTitle className="text-3xl">200+</CardTitle>
-                  <CardDescription>Happy Clients</CardDescription>
-                </CardHeader>
-              </Card>
+              <GlassmorphicCard
+                intensity="light"
+                hover3D={true}
+                className="p-6 glow-hover mt-8"
+              >
+                <div className="w-12 h-12 bg-gradient-to-br from-brand-orange to-brand-yellow rounded-lg flex items-center justify-center mb-4">
+                  <Users className="h-6 w-6 text-white" />
+                </div>
+                <div className="text-4xl font-bold gradient-text-warm mb-2">200+</div>
+                <div className="text-neutral-600 font-medium">Happy Clients</div>
+              </GlassmorphicCard>
 
-              <Card className="hover:shadow-lg transition-shadow duration-300">
-                <CardHeader>
-                  <div className="w-12 h-12 bg-brand-orange/10 rounded-lg flex items-center justify-center mb-4">
-                    <Globe className="h-6 w-6 text-brand-orange" />
-                  </div>
-                  <CardTitle className="text-3xl">15+</CardTitle>
-                  <CardDescription>Years Experience</CardDescription>
-                </CardHeader>
-              </Card>
+              <GlassmorphicCard
+                intensity="light"
+                hover3D={true}
+                className="p-6 glow-hover"
+              >
+                <div className="w-12 h-12 bg-gradient-to-br from-brand-orange to-brand-yellow rounded-lg flex items-center justify-center mb-4">
+                  <Globe className="h-6 w-6 text-white" />
+                </div>
+                <div className="text-4xl font-bold gradient-text-warm mb-2">15+</div>
+                <div className="text-neutral-600 font-medium">Years Experience</div>
+              </GlassmorphicCard>
 
-              <Card className="hover:shadow-lg transition-shadow duration-300 mt-8">
-                <CardHeader>
-                  <div className="w-12 h-12 bg-brand-teal/10 rounded-lg flex items-center justify-center mb-4">
-                    <TrendingUp className="h-6 w-6 text-brand-teal" />
-                  </div>
-                  <CardTitle className="text-3xl">98%</CardTitle>
-                  <CardDescription>Client Satisfaction</CardDescription>
-                </CardHeader>
-              </Card>
+              <GlassmorphicCard
+                intensity="light"
+                hover3D={true}
+                className="p-6 glow-hover mt-8"
+              >
+                <div className="w-12 h-12 bg-gradient-to-br from-brand-teal to-brand-green rounded-lg flex items-center justify-center mb-4">
+                  <TrendingUp className="h-6 w-6 text-white" />
+                </div>
+                <div className="text-4xl font-bold gradient-text mb-2">98%</div>
+                <div className="text-neutral-600 font-medium">Client Satisfaction</div>
+              </GlassmorphicCard>
             </motion.div>
           </motion.div>
         </div>
       </section>
 
       {/* Services Section */}
-      <section id="services" className="py-24 lg:py-32 bg-neutral-50">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+      <section id="services" className="py-24 lg:py-32 relative overflow-hidden">
+        {/* Animated background */}
+        <div className="absolute inset-0 bg-gradient-to-br from-neutral-50 via-white to-teal-50/30" />
+        <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-teal-100/40 to-transparent rounded-full blur-3xl" />
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-orange-100/40 to-transparent rounded-full blur-3xl" />
+
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -351,8 +449,8 @@ export default function Home() {
             className="text-center mb-16"
           >
             <span className="text-brand-orange font-semibold text-sm uppercase tracking-wider mb-4 block">Our Services</span>
-            <h2 className="text-4xl md:text-5xl font-bold text-brand-teal mb-6">
-              Comprehensive Workspace Solutions
+            <h2 className="text-4xl md:text-5xl font-bold mb-6">
+              <span className="gradient-text">Comprehensive</span> Workspace Solutions
             </h2>
             <p className="text-lg text-neutral-600 max-w-3xl mx-auto">
               From concept to completion, we deliver end-to-end workspace solutions tailored to your unique needs.
@@ -399,23 +497,49 @@ export default function Home() {
               }
             ].map((service, index) => (
               <motion.div key={index} variants={fadeInUp}>
-                <Card className="h-full hover:shadow-xl transition-all duration-300 hover:-translate-y-1 group">
-                  <CardHeader>
-                    <div className="w-14 h-14 bg-gradient-to-br from-brand-teal to-brand-green rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
-                      <service.icon className="h-7 w-7 text-white" />
-                    </div>
-                    <CardTitle className="text-xl mb-3">{service.title}</CardTitle>
-                    <CardDescription className="text-base leading-relaxed">
+                <GlassmorphicCard
+                  intensity="light"
+                  hover3D={true}
+                  className="h-full group relative overflow-hidden"
+                >
+                  {/* Gradient border effect */}
+                  <div className="absolute inset-0 bg-gradient-to-br from-brand-teal/20 via-transparent to-brand-orange/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+
+                  <div className="p-8 relative z-10">
+                    {/* Animated icon container */}
+                    <motion.div
+                      className="w-16 h-16 bg-gradient-to-br from-brand-teal to-brand-green rounded-2xl flex items-center justify-center mb-6 relative overflow-hidden"
+                      whileHover={{ scale: 1.1, rotate: 5 }}
+                      transition={{ type: "spring", stiffness: 300 }}
+                    >
+                      {/* Shine effect */}
+                      <div className="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/40 to-white/0 -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
+                      <service.icon className="h-8 w-8 text-white relative z-10" />
+                    </motion.div>
+
+                    <h3 className="text-2xl font-bold text-brand-teal mb-4 group-hover:gradient-text transition-all duration-300">{service.title}</h3>
+                    <p className="text-base text-neutral-600 leading-relaxed mb-6">
                       {service.description}
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <button className="text-brand-orange font-semibold flex items-center gap-2 group-hover:gap-3 transition-all">
-                      Learn More
-                      <ArrowRight className="h-4 w-4" />
-                    </button>
-                  </CardContent>
-                </Card>
+                    </p>
+
+                    {/* Enhanced Learn More button */}
+                    <motion.button
+                      className="text-brand-orange font-semibold flex items-center gap-2 cursor-pointer group/btn"
+                      whileHover={{ x: 5 }}
+                    >
+                      <span>Learn More</span>
+                      <motion.div
+                        animate={{ x: [0, 5, 0] }}
+                        transition={{ repeat: Infinity, duration: 1.5 }}
+                      >
+                        <ArrowRight className="h-5 w-5" />
+                      </motion.div>
+                    </motion.button>
+                  </div>
+
+                  {/* Corner accent */}
+                  <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-bl from-brand-yellow/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                </GlassmorphicCard>
               </motion.div>
             ))}
           </motion.div>
@@ -575,11 +699,17 @@ export default function Home() {
               }
             ].map((item, index) => (
               <motion.div key={index} variants={fadeInUp} className="text-center">
-                <div className="w-16 h-16 bg-white/10 backdrop-blur-sm rounded-2xl flex items-center justify-center mx-auto mb-6">
-                  <item.icon className="h-8 w-8 text-brand-yellow" />
-                </div>
-                <h3 className="text-2xl font-bold mb-4 text-white drop-shadow-lg">{item.title}</h3>
-                <p className="text-white/80 text-lg leading-relaxed">{item.description}</p>
+                <GlassmorphicCard
+                  intensity="dark"
+                  hover3D={true}
+                  className="p-8 glow-hover"
+                >
+                  <div className="w-16 h-16 bg-gradient-to-br from-brand-yellow to-brand-orange rounded-2xl flex items-center justify-center mx-auto mb-6 float">
+                    <item.icon className="h-8 w-8 text-white" />
+                  </div>
+                  <h3 className="text-2xl font-bold mb-4 text-white drop-shadow-lg">{item.title}</h3>
+                  <p className="text-white/90 text-lg leading-relaxed">{item.description}</p>
+                </GlassmorphicCard>
               </motion.div>
             ))}
           </motion.div>
@@ -597,10 +727,10 @@ export default function Home() {
               { value: "200+", label: "Corporate Clients" },
               { value: "98%", label: "Satisfaction Rate" }
             ].map((stat, index) => (
-              <div key={index} className="border-l-2 border-white/20 first:border-l-0 pl-8 first:pl-0">
-                <div className="text-5xl font-bold text-brand-yellow mb-2">{stat.value}</div>
-                <div className="text-white/80">{stat.label}</div>
-              </div>
+              <motion.div key={index} variants={fadeInUp}>
+                <div className="text-5xl md:text-6xl font-bold gradient-text-warm mb-2">{stat.value}</div>
+                <div className="text-white/80 text-lg">{stat.label}</div>
+              </motion.div>
             ))}
           </motion.div>
         </div>
