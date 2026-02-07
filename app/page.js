@@ -1,9 +1,12 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Slider } from '@/components/ui/slider';
+import { ConsultationForm } from '@/components/ui/consultation-form';
 import {
   Building2,
   Briefcase,
@@ -17,7 +20,9 @@ import {
   Zap,
   Shield,
   Globe,
-  ChevronRight
+  ChevronRight,
+  Menu,
+  X
 } from 'lucide-react';
 
 // Animation variants
@@ -43,6 +48,21 @@ const scaleIn = {
 };
 
 export default function Home() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const scrollToSection = (sectionId) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      const offset = 80; // Account for fixed navbar height
+      const elementPosition = element.getBoundingClientRect().top + window.pageYOffset;
+      window.scrollTo({
+        top: elementPosition - offset,
+        behavior: 'smooth'
+      });
+      setMobileMenuOpen(false);
+    }
+  };
+
   return (
     <main className="min-h-screen bg-white">
       {/* Navigation */}
@@ -55,25 +75,133 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="flex items-center justify-between h-20">
             <div className="flex items-center">
-              <Image src="/logo.jpg" alt="Vantage Workspace Solutions" width={200} height={60} className="h-12 w-auto" />
+              <Image src="/logo.svg" alt="Vantage Workspace Solutions" width={200} height={60} className="h-12 w-auto" />
             </div>
+
+            {/* Desktop Navigation */}
             <div className="hidden md:flex items-center gap-8">
-              <a href="#about" className="text-neutral-700 hover:text-brand-teal transition-colors font-medium">About</a>
-              <a href="#services" className="text-neutral-700 hover:text-brand-teal transition-colors font-medium">Services</a>
-              <a href="#industries" className="text-neutral-700 hover:text-brand-teal transition-colors font-medium">Industries</a>
-              <a href="#portfolio" className="text-neutral-700 hover:text-brand-teal transition-colors font-medium">Portfolio</a>
-              <a href="#contact">
-                <Button variant="primary" size="sm">Contact Us</Button>
-              </a>
+              <button onClick={() => scrollToSection('about')} className="text-neutral-700 hover:text-brand-teal transition-colors font-medium cursor-pointer">About</button>
+              <button onClick={() => scrollToSection('services')} className="text-neutral-700 hover:text-brand-teal transition-colors font-medium cursor-pointer">Services</button>
+              <button onClick={() => scrollToSection('industries')} className="text-neutral-700 hover:text-brand-teal transition-colors font-medium cursor-pointer">Industries</button>
+              <button onClick={() => scrollToSection('portfolio')} className="text-neutral-700 hover:text-brand-teal transition-colors font-medium cursor-pointer">Portfolio</button>
+              <Button variant="primary" size="sm" onClick={() => scrollToSection('contact')}>Contact Us</Button>
             </div>
+
+            {/* Mobile Menu Button */}
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="md:hidden p-2 text-neutral-700 hover:text-brand-teal transition-colors cursor-pointer"
+              aria-label="Toggle menu"
+            >
+              {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </button>
           </div>
         </div>
       </motion.nav>
 
+      {/* Mobile Sidebar */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <>
+            {/* Backdrop */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setMobileMenuOpen(false)}
+              className="fixed inset-0 bg-black/50 z-40 md:hidden"
+            />
+
+            {/* Sidebar */}
+            <motion.div
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ type: 'spring', damping: 30, stiffness: 300 }}
+              className="fixed top-0 right-0 bottom-0 w-80 bg-white shadow-2xl z-50 md:hidden"
+            >
+              <div className="flex flex-col h-full">
+                {/* Sidebar Header */}
+                <div className="flex items-center justify-between p-6 border-b border-neutral-200">
+                  <Image src="/logo.svg" alt="Vantage" width={150} height={45} className="h-10 w-auto" />
+                  <button
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="p-2 text-neutral-700 hover:text-brand-teal transition-colors"
+                    aria-label="Close menu"
+                  >
+                    <X className="h-6 w-6" />
+                  </button>
+                </div>
+
+                {/* Sidebar Navigation */}
+                <nav className="flex-1 overflow-y-auto py-6">
+                  <div className="flex flex-col gap-2 px-6">
+                    <button
+                      onClick={() => scrollToSection('about')}
+                      className="text-left py-3 px-4 text-neutral-700 hover:text-brand-teal hover:bg-brand-teal/5 rounded-lg transition-all font-medium"
+                    >
+                      About
+                    </button>
+                    <button
+                      onClick={() => scrollToSection('services')}
+                      className="text-left py-3 px-4 text-neutral-700 hover:text-brand-teal hover:bg-brand-teal/5 rounded-lg transition-all font-medium"
+                    >
+                      Services
+                    </button>
+                    <button
+                      onClick={() => scrollToSection('industries')}
+                      className="text-left py-3 px-4 text-neutral-700 hover:text-brand-teal hover:bg-brand-teal/5 rounded-lg transition-all font-medium"
+                    >
+                      Industries
+                    </button>
+                    <button
+                      onClick={() => scrollToSection('portfolio')}
+                      className="text-left py-3 px-4 text-neutral-700 hover:text-brand-teal hover:bg-brand-teal/5 rounded-lg transition-all font-medium"
+                    >
+                      Portfolio
+                    </button>
+                    <div className="pt-4">
+                      <Button
+                        variant="primary"
+                        size="lg"
+                        className="w-full"
+                        onClick={() => scrollToSection('contact')}
+                      >
+                        Contact Us
+                      </Button>
+                    </div>
+                  </div>
+                </nav>
+
+                {/* Sidebar Footer */}
+                <div className="p-6 border-t border-neutral-200">
+                  <p className="text-sm text-neutral-600 mb-2">Get in touch</p>
+                  <p className="text-sm text-neutral-500">info@vantageworkspace.com</p>
+                  <p className="text-sm text-neutral-500">+92 (21) 1234-5678</p>
+                </div>
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-neutral-50 via-white to-neutral-100 pt-20">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(29,95,95,0.05),transparent_50%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_50%,rgba(217,122,58,0.05),transparent_50%)]" />
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        {/* Background Image */}
+        <div className="absolute inset-0">
+          <Image
+            src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1920&h=1080&fit=crop&q=90"
+            alt="Modern Office Workspace"
+            fill
+            className="object-cover"
+            priority
+          />
+          {/* Dark overlay for text readability */}
+          <div className="absolute inset-0 bg-gradient-to-br from-brand-teal/90 via-brand-teal/80 to-brand-green/85" />
+          {/* Additional gradient overlays for depth */}
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(255,255,255,0.1),transparent_50%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_50%,rgba(217,122,58,0.15),transparent_50%)]" />
+        </div>
 
         <div className="max-w-7xl mx-auto px-6 lg:px-8 py-24 relative z-10">
           <motion.div
@@ -90,7 +218,7 @@ export default function Home() {
 
             <motion.h1
               variants={fadeInUp}
-              className="text-5xl md:text-7xl lg:text-8xl font-bold text-brand-teal mb-8 leading-tight"
+              className="text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-8 leading-tight drop-shadow-2xl"
             >
               Transform Your
               <br />
@@ -99,7 +227,7 @@ export default function Home() {
 
             <motion.p
               variants={fadeInUp}
-              className="text-xl md:text-2xl text-neutral-600 mb-12 max-w-3xl mx-auto leading-relaxed"
+              className="text-xl md:text-2xl text-white/95 mb-12 max-w-3xl mx-auto leading-relaxed drop-shadow-lg"
             >
               Premium workspace solutions designed to inspire productivity,
               foster collaboration, and elevate your corporate environment.
@@ -109,11 +237,11 @@ export default function Home() {
               variants={fadeInUp}
               className="flex flex-col sm:flex-row gap-4 justify-center items-center"
             >
-              <Button variant="primary" size="lg" className="group">
+              <Button variant="primary" size="lg" className="group" onClick={() => scrollToSection('contact')}>
                 Get Started
                 <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
               </Button>
-              <Button variant="outline" size="lg">
+              <Button variant="outline" size="lg" onClick={() => scrollToSection('portfolio')}>
                 View Our Work
               </Button>
             </motion.div>
@@ -294,6 +422,66 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Office Accessories Slider Section */}
+      <section className="py-24 lg:py-32 bg-white">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+            variants={fadeInUp}
+            className="text-center mb-16"
+          >
+            <span className="text-brand-orange font-semibold text-sm uppercase tracking-wider mb-4 block">Premium Products</span>
+            <h2 className="text-4xl md:text-5xl font-bold text-brand-teal mb-6">
+              Office Accessories & Furniture
+            </h2>
+            <p className="text-lg text-neutral-600 max-w-3xl mx-auto">
+              Discover our curated collection of premium office accessories and furniture designed to enhance your workspace.
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+            variants={scaleIn}
+          >
+            <Slider
+              slides={[
+                {
+                  image: "https://images.unsplash.com/photo-1593062096033-9a26b09da705?w=1600&h=900&fit=crop&q=80",
+                  title: "Modern Desk Setup",
+                  description: "Premium workspace essentials for maximum productivity"
+                },
+                {
+                  image: "https://images.unsplash.com/photo-1580480055273-228ff5388ef8?w=1600&h=900&fit=crop&q=80",
+                  title: "Ergonomic Seating",
+                  description: "Comfort-focused chairs designed for all-day support"
+                },
+                {
+                  image: "https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=1600&h=900&fit=crop&q=80",
+                  title: "Smart Storage Solutions",
+                  description: "Organize your workspace with elegant storage systems"
+                },
+                {
+                  image: "https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?w=1600&h=900&fit=crop&q=80",
+                  title: "Technology Accessories",
+                  description: "Cutting-edge tech to power your modern office"
+                },
+                {
+                  image: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600&h=900&fit=crop&q=80",
+                  title: "Collaborative Spaces",
+                  description: "Meeting room essentials for effective teamwork"
+                }
+              ]}
+              autoPlayInterval={4000}
+              className="shadow-2xl"
+            />
+          </motion.div>
+        </div>
+      </section>
+
       {/* Industries Section */}
       <section id="industries" className="py-24 lg:py-32 bg-white">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
@@ -390,7 +578,7 @@ export default function Home() {
                 <div className="w-16 h-16 bg-white/10 backdrop-blur-sm rounded-2xl flex items-center justify-center mx-auto mb-6">
                   <item.icon className="h-8 w-8 text-brand-yellow" />
                 </div>
-                <h3 className="text-2xl font-bold mb-4">{item.title}</h3>
+                <h3 className="text-2xl font-bold mb-4 text-white drop-shadow-lg">{item.title}</h3>
                 <p className="text-white/80 text-lg leading-relaxed">{item.description}</p>
               </motion.div>
             ))}
@@ -574,39 +762,35 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section id="contact" className="py-24 lg:py-32 bg-gradient-to-br from-brand-orange to-brand-yellow relative overflow-hidden">
-        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxwYXRoIGQ9Ik0zNiAxOGMzLjMxNCAwIDYgMi42ODYgNiA2cy0yLjY4NiA2LTYgNi02LTIuNjg2LTYtNiAyLjY4Ni02IDYtNiIgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMSkiLz48L2c+PC9zdmc+')] opacity-20" />
+      {/* Contact Section with Consultation Form */}
+      <section id="contact" className="py-24 lg:py-32 bg-gradient-to-br from-neutral-50 via-white to-neutral-100 relative overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(29,95,95,0.03),transparent_50%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_50%,rgba(217,122,58,0.03),transparent_50%)]" />
 
-        <div className="max-w-4xl mx-auto px-6 lg:px-8 text-center relative z-10">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
-            variants={staggerContainer}
+            variants={fadeInUp}
+            className="text-center mb-16"
           >
-            <motion.h2 variants={fadeInUp} className="text-4xl md:text-6xl font-bold text-white mb-6">
+            <span className="text-brand-orange font-semibold text-sm uppercase tracking-wider mb-4 block">Get In Touch</span>
+            <h2 className="text-4xl md:text-6xl font-bold text-brand-teal mb-6">
               Ready to Transform Your Workspace?
-            </motion.h2>
-            <motion.p variants={fadeInUp} className="text-xl text-white/90 mb-12 leading-relaxed">
-              Let&apos;s discuss how we can elevate your business environment and create a workspace
-              that inspires success.
-            </motion.p>
-            <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button
-                size="lg"
-                className="bg-white text-brand-teal hover:bg-neutral-100 hover:text-brand-teal text-lg px-8 py-6 h-auto"
-              >
-                Schedule a Consultation
-              </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                className="border-2 border-white text-white hover:bg-white hover:text-brand-orange text-lg px-8 py-6 h-auto"
-              >
-                Download Brochure
-              </Button>
-            </motion.div>
+            </h2>
+            <p className="text-xl text-neutral-600 max-w-3xl mx-auto leading-relaxed">
+              Let&apos;s discuss how we can elevate your business environment and create a workspace that inspires success.
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+            variants={scaleIn}
+          >
+            <ConsultationForm />
           </motion.div>
         </div>
       </section>
@@ -616,7 +800,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="grid md:grid-cols-4 gap-12 mb-12">
             <div>
-              <Image src="/logo.jpg" alt="Vantage" width={180} height={54} className="h-10 w-auto mb-6 brightness-0 invert" />
+              <Image src="/logo.svg" alt="Vantage" width={180} height={54} className="h-10 w-auto mb-6 brightness-0 invert" />
               <p className="text-white/70 leading-relaxed">
                 Elevating your business environment through innovative workspace solutions.
               </p>
