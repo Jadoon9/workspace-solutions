@@ -124,10 +124,13 @@
 }
 
 .gradient-text-warm {
-  background: linear-gradient(135deg, #d97a3a, #ff6b9d);
+  background: linear-gradient(135deg, #d97a3a 0%, #f5a623 50%, #ff6b9d 100%);
+  background-size: 200% 200%;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  animation: gradient-shift 4s ease infinite;
+  color: #f5a623;
 }
 
 /* Floating Animation */

@@ -296,8 +296,9 @@ export default function Home() {
                   y: 0,
                 }}
                 transition={{ delay: 0.5, duration: 0.8 }}
-                className="block gradient-text-warm text-6xl md:text-8xl lg:text-9xl drop-shadow-2xl"
+                className="block text-6xl md:text-8xl lg:text-9xl drop-shadow-2xl"
                 style={{
+                  color: '#f5a623',
                   textShadow: '0 0 40px rgba(217,122,58,0.5), 0 0 80px rgba(255,107,157,0.3)'
                 }}
               >
